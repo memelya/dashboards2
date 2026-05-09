@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CX Analytics Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="logo">📊</span>
+            <h2>CX Analytics</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="overview">
+                <span class="nav-icon">🏠</span> Обзор
+            </a>
+            <a href="#" class="nav-item" data-section="surveys">
+                <span class="nav-icon">📋</span> Опросы
+            </a>
+            <a href="#" class="nav-item" data-section="support">
+                <span class="nav-icon">🎧</span> Поддержка
+            </a>
+            <a href="#" class="nav-item" data-section="analytics">
+                <span class="nav-icon">📈</span> Аналитика
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <span class="update-badge">Обновлено: май 2026</span>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="main-header">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div class="header-left">
+                <h1>Дашборд клиентского опыта</h1>
+                <p class="header-subtitle">Ключевые метрики и аналитика взаимодействия с клиентами</p>
+            </div>
+            <div class="header-right">
+                <div class="period-selector">
+                    <select id="periodSelect">
+                        <option value="7d">Последние 7 дней</option>
+                        <option value="30d" selected>Последние 30 дней</option>
+                        <option value="90d">Последние 90 дней</option>
+                        <option value="1y">Последний год</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPI Cards -->
+        <section class="kpi-grid" id="kpiGrid">
+            <div class="kpi-card">
+                <div class="kpi-icon csat">😊</div>
+                <div class="kpi-info">
+                    <span class="kpi-label">CSAT</span>
+                    <span class="kpi-value" id="csatValue">—</span>
+                    <span class="kpi-change positive" id="csatChange">+2.3%</span>
+                </div>
+                <div class="kpi-desc">Удовлетворённость клиентов</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon nps">🌟</div>
+                <div class="kpi-info">
+                    <span class="kpi-label">NPS</span>
+                    <span class="kpi-value" id="npsValue">—</span>
+                    <span class="kpi-change positive" id="npsChange">+5.1</span>
+                </div>
+                <div class="kpi-desc">Индекс лояльности</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon ces">⚡</div>
+                <div class="kpi-info">
+                    <span class="kpi-label">CES</span>
+                    <span class="kpi-value" id="cesValue">—</span>
+                    <span class="kpi-change positive" id="cesChange">−0.3</span>
+                </div>
+                <div class="kpi-desc">Лёгкость взаимодействия</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon resolution">✅</div>
+                <div class="kpi-info">
+                    <span class="kpi-label">FCR</span>
+                    <span class="kpi-value" id="fcrValue">—</span>
+                    <span class="kpi-change negative" id="fcrChange">−1.2%</span>
+                </div>
+                <div class="kpi-desc">Решение с первого контакта</div>
+            </div>
+        </section>
+
+        <!-- Charts Row 1 -->
+        <section class="charts-grid">
+            <div class="chart-card wide">
+                <div class="chart-header">
+                    <h3>CSAT по дням</h3>
+                    <span class="chart-tag">тренд</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="csatTrendChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Каналы обращений</h3>
+                    <span class="chart-tag">распределение</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="channelsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Row 2 -->
+        <section class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Категории проблем</h3>
+                    <span class="chart-tag">топ-5</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="issuesChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Динамика NPS</h3>
+                    <span class="chart-tag">по месяцам</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="npsChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Темы отзывов</h3>
+                    <span class="chart-tag">облако</span>
+                </div>
+                <div class="chart-wrapper center-content">
+                    <div id="wordCloud">
+                        <span style="font-size:2em">👥</span>
+                        <span style="font-size:1.5em">⚡</span>
+                        <span style="font-size:2.5em">💬</span>
+                        <span style="font-size:1.2em">📱</span>
+                        <span style="font-size:1.8em">🔧</span>
+                        <span style="font-size:2.2em">💰</span>
+                        <span style="font-size:1em">🤖</span>
+                        <span style="font-size:1.6em">⏱️</span>
+                        <span style="font-size:2.8em">❤️</span>
+                        <span style="font-size:1.4em">📦</span>
+                        <p class="cloud-hint">Скоро: семантический анализ отзывов</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Feedback Table -->
+        <section class="table-section">
+            <div class="section-header">
+                <h3>Последние отзывы</h3>
+                <span class="badge">24 новых</span>
+            </div>
+            <div class="table-wrapper">
+                <table class="feedback-table">
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Клиент</th>
+                            <th>Канал</th>
+                            <th>Оценка</th>
+                            <th>Отзыв</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody id="feedbackBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
